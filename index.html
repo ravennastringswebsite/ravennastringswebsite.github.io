@@ -74,11 +74,23 @@
 </div>
 <!--END HEADER-->
 
+<!-- SIGNUP POP-UP: appears before the concert pop-up, once per visit, until
+     the startup dates have passed. Update the date in line 79 when you want it to show again.-->
+<div id="signupPopup" class="concert-popup signup-popup" data-hide-from="2027-01-22" hidden
+     role="dialog" aria-modal="true" aria-labelledby="signupPopupTitle">
+    <div class="concert-popup-content">
+        <button type="button" class="close-popup" aria-label="Close">&times;</button>
+        <p class="startup-dates">Sinfonia starts January 11th<br>Strings starts January 21st</p>
+        <a href="register.html"><img src="image/04_05_2026_signup_flyer.jpeg" alt="Ravenna String Orchestras: Make music with us! No auditions; make friends; non-competitive."></a>
+        <a class="signup-register-button" href="register.html">Register</a>
+    </div>
+</div>
+
 <!-- CONCERT POP-UP: shows the next concert's flyer when someone opens the
      home page (once per visit). It switches itself off on the data-hide-from
      date, so no need to remove it after the concert. For the next concert,
      change the image, the heading and the date. -->
-<div id="concertPopup" class="concert-popup" data-hide-from="2026-11-20" hidden
+<div id="concertPopup" class="concert-popup" data-hide-from="2026-03-19" hidden
      role="dialog" aria-modal="true" aria-labelledby="concertPopupTitle">
     <div class="concert-popup-content">
         <button type="button" class="close-popup" aria-label="Close">&times;</button>
