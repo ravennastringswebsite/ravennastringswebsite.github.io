@@ -186,7 +186,7 @@ if (zoomable.length) {
 // including) the date in data-hide-from on #concertPopup in index.html.
 var concertPopup = document.getElementById('concertPopup');
 
-if (concertPopup) {
+if (concertPopup && !document.getElementById('signupPopup')) {
     var hideFrom = new Date(concertPopup.dataset.hideFrom + 'T00:00:00');
     var seen = false;
     try { seen = sessionStorage.getItem('concertPopupSeen') === '1'; } catch (e) {}
@@ -214,4 +214,52 @@ if (concertPopup) {
             if (event.key === 'Escape' && !concertPopup.hidden) closePopup();
         });
     }
+}
+
+// Show the signup and concert pop-ups one at a time, in that order. They really shouldn't conflict, though.
+var signupPopup = document.getElementById('signupPopup');
+
+if (signupPopup) {
+    var queuedHomePopups = [
+        { element: signupPopup, seenKey: 'signupPopupSeen' },
+        { element: document.getElementById('concertPopup'), seenKey: 'concertPopupSeen' }
+    ].filter(function (popup) { return popup.element; });
+
+    function showNextHomePopup() {
+        while (queuedHomePopups.length) {
+            var popup = queuedHomePopups.shift();
+            var hideFrom = new Date(popup.element.dataset.hideFrom + 'T00:00:00');
+            var seen = false;
+            try { seen = sessionStorage.getItem(popup.seenKey) === '1'; } catch (e) {}
+            if (new Date() >= hideFrom || seen) continue;
+
+            var element = popup.element;
+            element.hidden = false;
+            setTimeout(function () { element.classList.add('show'); }, 50);
+            try { sessionStorage.setItem(popup.seenKey, '1'); } catch (e) {}
+
+            function closePopup() {
+                if (element.classList.contains('closing')) return;
+                element.classList.remove('show');
+                element.classList.add('closing');
+                setTimeout(function () {
+                    element.hidden = true;
+                    element.classList.remove('closing');
+                    showNextHomePopup();
+                }, 300);
+            }
+
+            element.querySelector('.close-popup').focus();
+            element.querySelector('.close-popup').addEventListener('click', closePopup);
+            element.addEventListener('click', function (event) {
+                if (event.target === element) closePopup();
+            });
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && !element.hidden) closePopup();
+            });
+            return;
+        }
+    }
+
+    showNextHomePopup();
 }

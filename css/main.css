@@ -1186,7 +1186,8 @@ footer {
     font-size: 16px;
 }
 
-.donate-button {
+.donate-button,
+.signup-register-button {
     display: inline-block;
     padding: 8px 20px;
     border: 2px solid transparent;
@@ -1201,7 +1202,9 @@ footer {
 }
 
 .donate-button:hover,
-.donate-button:focus-visible {
+.donate-button:focus-visible,
+.signup-register-button:hover,
+.signup-register-button:focus-visible {
     transform: rotate(-2deg) translateY(-3px);
 }
 
@@ -1758,7 +1761,7 @@ footer img {
     }
 }
 
-/* ---------- Concert pop-up on the home page (scripts/site.js) ---------- */
+/* ---------- Home page pop-ups (scripts/site.js) ---------- */
 
 .concert-popup {
     display: block;
@@ -1836,6 +1839,22 @@ footer img {
     margin: 0 30px 14px 0;
     color: var(--accent);
     font-size: 18px;
+}
+
+.signup-popup .concert-popup-content {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.signup-popup img {
+    max-height: calc(90vh - 210px);
+}
+
+.signup-popup .startup-dates {
+    margin: 0 0 14px;
+    color: var(--accent);
+    font-weight: bold;
+    line-height: 1.5;
 }
 
 .close-popup {
